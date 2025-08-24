@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  MECHANIC
+  COMPANY
+  STORE_OWNER
+  ADMIN
+  GUEST
+}
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model User {
+  id                 String   @id @default(uuid())
+  name               String?
+  phone              String
+  passwordHash       String
+  role               Role
+  location           String?
+  address            String?
+  lat                Decimal? @db.Decimal(11, 8)
+  lng                Decimal? @db.Decimal(10, 8)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  verificationStatus VerificationStatus
+}
